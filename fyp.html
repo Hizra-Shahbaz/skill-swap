@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Swap — Exchange & Learn</title>
+  <meta name="description" content="Skill Swap — A web platform to teach and learn skills by swapping knowledge.">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#94a3b8; /* slate */
+      --accent:#7c3aed; /* purple */
+      --accent-2:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      --radius:14px;
+      --gap:18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg) 0%, #071023 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px 18px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+      line-height:1.45;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      height:50px;
+      width:50px;
+      border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 6px 18px rgba(12,11,20,0.6);
+      font-weight:700;
+      font-size:18px;
+    }
+    nav{
+      display:flex;align-items:center;gap:14px;
+    }
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn{
+      background:var(--accent);
+      padding:10px 14px;border-radius:10px;color:white;text-decoration:none;font-weight:700;
+      box-shadow:0 8px 24px rgba(124,58,237,0.14);
+    }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:28px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+      box-shadow:0 6px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .hero-title{font-size:26px;margin:0}
+    .hero-sub{color:var(--muted);margin-top:6px}
+    .hero-cta{display:flex;gap:12px;margin-top:8px}
+    .search{
+      display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .search input{background:transparent;border:0;outline:0;color:inherit;font-size:15px}
+    .stats{display:flex;gap:12px;align-items:center;color:var(--muted);font-weight:600}
+
+    /* Cards grid */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:var(--gap);
+      margin-top:18px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.03);
+      min-height:140px;display:flex;flex-direction:column;gap:10px;
+    }
+    .card h4{margin:0}
+    .tag{display:inline-block;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+    /* footer / features */
+    .features{display:flex;gap:12px;align-items:stretch;margin-top:18px}
+    .feature{flex:1;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .feature p{color:var(--muted);margin:10px 0 0 0}
+
+    footer{margin-top:24px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      body{padding:18px}
+      header{flex-direction:column;align-items:flex-start}
+      .hero{padding:18px}
+      .grid{grid-template-columns:1fr}
+      .hero-title{font-size:20px}
+      .brand .logo{height:44px;width:44px;font-size:16px}
+      nav{width:100%;justify-content:space-between}
+    }
+
+    /* small helper styles */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">SS</div>
+        <div>
+          <div style="font-weight:800">Skill Swap</div>
+          <div class="muted" style="font-size:13px;margin-top:4px">Exchange skills • Learn for free</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#home">home</a>
+        <a href="#about us">about us</a>
+        <a href="#contact">contact</a>
+        <a class="btn" href="#signup">Get Started</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero" role="main">
+      <div>
+        <div class="hero-top">
+          <div>
+            <h1 class="hero-title">Learn a Skill. Teach a Skill. Swap Knowledge.</h1>
+            <p class="hero-sub">Skill Swap is a friendly web platform where people trade skills — no money involved. Create your profile, list what you can teach, find matches and start learning.</p>
+            <div class="hero-cta">
+              <a class="btn" href="#signup">Create Profile</a>
+              <a class="pill" href="#popular">Explore Popular Skills</a>
+            </div>
+          </div>
+          <div class="stats" aria-hidden>
+            <div style="text-align:right">
+              <div style="font-weight:800;font-size:20px">1.2k</div>
+              <div class="muted">Active users</div>
